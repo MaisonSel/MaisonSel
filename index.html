@@ -1,0 +1,541 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Maison Sel — Pre-Order Checkout</title>
+
+  <!-- Elegant fonts (optional but makes it look premium) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:opsz,wght@5..120,400,500&family=Allura&display=swap" rel="stylesheet">
+
+  <style>
+    :root{
+      --bg:#faf7f3;
+      --card:#ffffff;
+      --text:#1a1a1a;
+      --muted:#666;
+      --line:#e8e1d9;
+      --accent:#1a1a1a;
+      --pill:#f2ede7;
+      --radius:16px;
+    }
+    *{box-sizing:border-box}
+    body{
+      margin:0;
+      font-family: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial;
+      color:var(--text);
+      background:linear-gradient(180deg, var(--bg), #fff);
+    }
+
+    /* ===== Elegant header (FIXED: belongs in CSS) ===== */
+    .ms-header{
+      max-width:980px;
+      margin:0 auto;
+      padding:44px 18px 18px;
+      text-align:center;
+    }
+    .ms-header__top{
+      display:flex;
+      flex-direction:column;
+      align-items:center;
+      gap:10px;
+      margin-bottom:12px;
+    }
+    .ms-logo{
+      margin:0;
+      font-family:"Playfair Display", serif;
+      font-weight:400;
+      letter-spacing:0.8px;
+      font-size:52px;
+      line-height:1;
+    }
+    .ms-kicker{
+      display:inline-block;
+      padding:7px 12px;
+      border:1px solid rgba(27,27,27,.25);
+      border-radius:999px;
+      font-size:12px;
+      letter-spacing:.25px;
+      color:var(--muted);
+      background:rgba(255,255,255,.35);
+      backdrop-filter: blur(4px);
+    }
+    .ms-note{
+      margin:0 auto;
+      max-width:720px;
+      color:var(--muted);
+      font-size:13.5px;
+      line-height:1.75;
+    }
+    .ms-note b{
+      color:var(--text);
+      font-weight:600;
+    }
+
+    main{
+      max-width:980px;
+      margin:0 auto;
+      padding:14px 18px 40px;
+      display:grid;
+      grid-template-columns: 1.1fr 0.9fr;
+      gap:16px;
+    }
+    @media (max-width: 860px){
+      main{grid-template-columns:1fr}
+    }
+    .card{
+      background:var(--card);
+      border:1px solid var(--line);
+      border-radius:var(--radius);
+      padding:16px;
+      box-shadow:0 10px 30px rgba(0,0,0,0.04);
+    }
+    .section-title{
+      display:flex; align-items:center; justify-content:space-between;
+      gap:10px;
+      margin:0 0 12px 0;
+    }
+    .section-title h2{
+      font-size:14px;
+      margin:0;
+      letter-spacing:0.3px;
+      text-transform:uppercase;
+      color:#2a2a2a;
+    }
+    .pill{
+      background:var(--pill);
+      border:1px solid var(--line);
+      padding:6px 10px;
+      border-radius:999px;
+      font-size:12px;
+      color:var(--muted);
+      white-space:nowrap;
+    }
+    .products{
+      display:grid;
+      grid-template-columns:1fr 1fr;
+      gap:12px;
+    }
+    @media (max-width:560px){
+      .products{grid-template-columns:1fr}
+    }
+    .product{
+      border:1px solid var(--line);
+      border-radius:14px;
+      padding:12px;
+      display:flex;
+      flex-direction:column;
+      gap:10px;
+    }
+    .product .top{
+      display:flex; justify-content:space-between; gap:12px;
+      align-items:flex-start;
+    }
+    .product h3{margin:0; font-size:15px}
+    .product p{margin:0; color:var(--muted); font-size:12px; line-height:1.4}
+    .price{font-weight:600; font-size:13px}
+    .qty{
+      display:flex; align-items:center; gap:8px;
+      margin-top:auto;
+    }
+    .btn{
+      border:1px solid var(--line);
+      background:#fff;
+      color:var(--text);
+      padding:10px 12px;
+      border-radius:12px;
+      cursor:pointer;
+      font-weight:600;
+      font-size:13px;
+    }
+    .btn:active{transform:translateY(1px)}
+    .btn-primary{
+      background:var(--accent);
+      color:#fff;
+      border-color:var(--accent);
+    }
+    .btn-ghost{
+      background:#fff;
+    }
+    .qty input{
+      width:58px;
+      padding:10px 10px;
+      border-radius:12px;
+      border:1px solid var(--line);
+      font-size:13px;
+    }
+    .grid-2{
+      display:grid;
+      grid-template-columns:1fr 1fr;
+      gap:10px;
+    }
+    @media (max-width:560px){
+      .grid-2{grid-template-columns:1fr}
+    }
+    label{
+      display:block;
+      font-size:12px;
+      color:var(--muted);
+      margin:0 0 6px 2px;
+    }
+    input, textarea, select{
+      width:100%;
+      border:1px solid var(--line);
+      border-radius:12px;
+      padding:11px 12px;
+      font-size:13px;
+      background:#fff;
+      outline:none;
+    }
+    textarea{min-height:92px; resize:vertical}
+    .summary{
+      display:flex; flex-direction:column; gap:10px;
+    }
+    .row{
+      display:flex; align-items:center; justify-content:space-between;
+      gap:10px;
+      font-size:13px;
+      color:#2a2a2a;
+    }
+    .divider{height:1px; background:var(--line); margin:8px 0}
+    .total{
+      font-size:15px;
+      font-weight:800;
+    }
+    .cart-items{
+      display:flex; flex-direction:column; gap:8px;
+      margin-top:8px;
+    }
+    .cart-item{
+      display:flex; justify-content:space-between; gap:12px;
+      padding:10px;
+      border:1px solid var(--line);
+      border-radius:12px;
+      background:#fff;
+    }
+    .cart-item b{font-size:13px}
+    .cart-item span{color:var(--muted); font-size:12px}
+    .footer-actions{
+      display:flex; gap:10px; flex-wrap:wrap;
+      margin-top:12px;
+    }
+    .help{
+      font-size:12px;
+      color:var(--muted);
+      line-height:1.5;
+      margin-top:10px;
+    }
+    .tiny{
+      font-size:11px;
+      color:var(--muted);
+    }
+  </style>
+</head>
+
+<body>
+  <header class="ms-header">
+    <div class="ms-header__top">
+      <h1 class="ms-logo">Maison Sel</h1>
+      <span class="ms-kicker">PO-only • weekend delivery</span>
+    </div>
+
+    <p class="ms-note">
+      Pre-order (PO) open <b>Monday–Friday</b>. Last order is taken on <b>Friday</b>.
+      Delivery is on <b>Saturday–Sunday</b>. Pickup in <b>Bintaro</b> available.
+      Currently serving <b>Jabodetabek</b>.
+    </p>
+  </header>
+
+  <main>
+    <!-- Left: Products + Checkout form -->
+    <section class="card">
+      <div class="section-title">
+        <h2>1) Choose items</h2>
+        <div class="pill">Minimal checkout • WhatsApp order</div>
+      </div>
+
+      <div class="products" id="products"></div>
+
+      <div class="divider"></div>
+
+      <div class="section-title">
+        <h2>2) Your details</h2>
+        <div class="pill">All orders confirmed after payment</div>
+      </div>
+
+      <div class="grid-2">
+        <div>
+          <label for="name">Full name</label>
+          <input id="name" placeholder="e.g., Nadine" />
+        </div>
+        <div>
+          <label for="phone">WhatsApp number</label>
+          <input id="phone" placeholder="e.g., +62 8xx xxxx xxxx" />
+        </div>
+      </div>
+
+      <div class="grid-2" style="margin-top:10px;">
+        <div>
+          <label for="deliveryMethod">Delivery / Pickup</label>
+          <select id="deliveryMethod">
+            <option value="Delivery (Jabodetabek)">Delivery (Jabodetabek)</option>
+            <option value="Pickup (Bintaro)">Pickup (Bintaro)</option>
+          </select>
+        </div>
+        <div>
+          <label for="preferredDay">Preferred day</label>
+          <select id="preferredDay">
+            <option value="Saturday">Saturday</option>
+            <option value="Sunday">Sunday</option>
+            <option value="Other day (after weekend, by arrangement)">Other day (after weekend, by arrangement)</option>
+          </select>
+        </div>
+      </div>
+
+      <div style="margin-top:10px;">
+        <label for="address">Address (for delivery)</label>
+        <textarea id="address" placeholder="Street, area, city, postcode. If pickup, write 'Pickup in Bintaro'."></textarea>
+      </div>
+
+      <div class="grid-2" style="margin-top:10px;">
+        <div>
+          <label for="payment">Payment method</label>
+          <select id="payment">
+            <option value="QRIS">QRIS</option>
+            <option value="Bank Transfer (Mandiri)">Bank Transfer (Mandiri)</option>
+            <option value="Bank Transfer (BCA)">Bank Transfer (BCA)</option>
+            <option value="Bank Transfer (Jago)">Bank Transfer (Jago)</option>
+          </select>
+        </div>
+        <div>
+          <label for="notes">Notes</label>
+          <input id="notes" placeholder="e.g., no nuts / gift message / etc." />
+        </div>
+      </div>
+
+      <div class="help">
+        <b>Policy:</b> No refund/cancellation once payment is made. Payment is required within <b>1 hour</b> after order to confirm.
+        <div class="tiny">Payments are accepted via QRIS and Bank Transfer (Mandiri / BCA / Jago) under <b>Nadine Septia</b>.</div>
+      </div>
+    </section>
+
+    <!-- Right: Cart summary -->
+    <aside class="card">
+      <div class="section-title">
+        <h2>Order summary</h2>
+        <div class="pill" id="itemCount">0 items</div>
+      </div>
+
+      <div class="cart-items" id="cartItems"></div>
+
+      <div class="divider"></div>
+
+      <div class="summary">
+        <div class="row"><span>Subtotal</span><b id="subtotal">Rp 0</b></div>
+        <div class="row"><span>Delivery fee</span><b id="deliveryFee">Rp 0</b></div>
+        <div class="row total"><span>Total</span><span id="total">Rp 0</span></div>
+        <small class="tiny">Delivery fee will be confirmed based on location (Jabodetabek).</small>
+      </div>
+
+      <div class="footer-actions">
+        <button class="btn btn-primary" id="placeOrder">Place order via WhatsApp</button>
+        <button class="btn btn-ghost" id="copyText">Copy order text</button>
+        <a class="btn" id="igLink" href="https://instagram.com/maisonselcookies" target="_blank" rel="noreferrer">Instagram DM</a>
+      </div>
+
+      <div class="help">
+        If WhatsApp doesn’t open, use “Copy order text” and send it to us via WA/IG DM.
+      </div>
+    </aside>
+  </main>
+
+  <script>
+    const BRAND_WA_NUMBER = "628192209988";
+    const CURRENCY = "id-ID";
+
+    const PRODUCTS = [
+      { id:"hampers1", name:"Maison Sel Signature Hampers: Mixed Assortment — 4pcs Signature Cookies & Half-Pan Brownies", desc:"An elegant tin box featuring our artisanal sea salt cookies & chocolate brownies.", price: 140000 },
+      { id:"hampers2", name:"Maison Sel Signature Hampers: 8pcs Signature Cookies", desc:"An elegant tin box featuring our signature artisanal sea salt cookies. Perfect for gifting.", price: 180000 },
+      { id:"sig1", name:"Signature Sea Salt Cookies - 1 pcs", desc:"Buttery cookies with soft centers and crisp edges, filled with dark chocolate chunks and finished with flaky sea salt. Perfect for a light bite.", price: 25000 },
+      { id:"sig2", name:"Signature Sea Salt Cookies - 3 pcs", desc:"Buttery cookies with soft centers and crisp edges, filled with dark chocolate chunks and finished with flaky sea salt. Perfect for a cheat day.", price: 70000 },
+      { id:"sig3", name:"Signature Sea Salt Cookies - 5 pcs", desc:"Buttery cookies with soft centers and crisp edges, filled with dark chocolate chunks and finished with flaky sea salt. Perfect for sharing.", price: 115000 },
+      { id:"brown_half", name:"Half-pan Chocolate Brownies", desc:"Dense and fudgy chocolate brownie with crackled top and rich cocoa depth. Size: 10 x 10 cm.", price: 50000 },
+      { id:"brown_full", name:"Full-pan Chocolate Brownies", desc:"Dense and fudgy chocolate brownie with crackled top and rich cocoa depth. Size: 20 x 10 cm.", price: 85000 },
+    ];
+
+    const DEFAULT_DELIVERY_FEE = 0;
+
+    const cart = new Map();
+
+    const elProducts = document.getElementById("products");
+    const elCartItems = document.getElementById("cartItems");
+    const elItemCount = document.getElementById("itemCount");
+    const elSubtotal = document.getElementById("subtotal");
+    const elDeliveryFee = document.getElementById("deliveryFee");
+    const elTotal = document.getElementById("total");
+
+    function rupiah(n){
+      return new Intl.NumberFormat(CURRENCY, { style:"currency", currency:"IDR", maximumFractionDigits:0 }).format(n);
+    }
+
+    function getQty(id){ return cart.get(id) || 0; }
+
+    function setQty(id, qty){
+      const q = Math.max(0, Math.min(99, Number(qty || 0)));
+      if(q === 0) cart.delete(id); else cart.set(id, q);
+      renderCart();
+      renderProducts();
+    }
+
+    function calcSubtotal(){
+      let sum = 0;
+      for(const p of PRODUCTS) sum += p.price * getQty(p.id);
+      return sum;
+    }
+
+    function calcItems(){
+      let count = 0;
+      for(const q of cart.values()) count += q;
+      return count;
+    }
+
+    function renderProducts(){
+      elProducts.innerHTML = "";
+      for(const p of PRODUCTS){
+        const wrap = document.createElement("div");
+        wrap.className = "product";
+        wrap.innerHTML = `
+          <div class="top">
+            <div>
+              <h3>${p.name}</h3>
+              <p>${p.desc}</p>
+            </div>
+            <div class="price">${rupiah(p.price)}</div>
+          </div>
+          <div class="qty">
+            <button class="btn" data-act="minus" data-id="${p.id}">−</button>
+            <input inputmode="numeric" pattern="[0-9]*" value="${getQty(p.id)}" data-act="input" data-id="${p.id}" />
+            <button class="btn" data-act="plus" data-id="${p.id}">+</button>
+            <button class="btn btn-primary" style="margin-left:auto" data-act="add1" data-id="${p.id}">Add</button>
+          </div>
+        `;
+        elProducts.appendChild(wrap);
+      }
+
+      elProducts.querySelectorAll("button, input").forEach(el=>{
+        const id = el.getAttribute("data-id");
+        const act = el.getAttribute("data-act");
+        if(!id || !act) return;
+
+        if(act === "minus") el.onclick = () => setQty(id, getQty(id) - 1);
+        if(act === "plus") el.onclick = () => setQty(id, getQty(id) + 1);
+        if(act === "add1") el.onclick = () => setQty(id, Math.max(1, getQty(id) + 1));
+        if(act === "input") el.oninput = (e) => setQty(id, e.target.value);
+      });
+    }
+
+    function renderCart(){
+      const items = [];
+      for(const p of PRODUCTS){
+        const q = getQty(p.id);
+        if(q > 0) items.push({ ...p, qty:q, lineTotal: p.price * q });
+      }
+
+      elCartItems.innerHTML = "";
+      if(items.length === 0){
+        elCartItems.innerHTML = `<div class="tiny">No items yet. Add something from the left.</div>`;
+      } else {
+        for(const it of items){
+          const row = document.createElement("div");
+          row.className = "cart-item";
+          row.innerHTML = `
+            <div>
+              <b>${it.name}</b><br/>
+              <span>${it.qty} × ${rupiah(it.price)}</span>
+            </div>
+            <div style="text-align:right">
+              <b>${rupiah(it.lineTotal)}</b><br/>
+              <button class="btn" style="padding:6px 10px; border-radius:10px; font-size:12px" data-remove="${it.id}">Remove</button>
+            </div>
+          `;
+          elCartItems.appendChild(row);
+        }
+        elCartItems.querySelectorAll("[data-remove]").forEach(btn=>{
+          btn.onclick = () => setQty(btn.getAttribute("data-remove"), 0);
+        });
+      }
+
+      const subtotal = calcSubtotal();
+      const fee = DEFAULT_DELIVERY_FEE;
+      const total = subtotal + fee;
+
+      elItemCount.textContent = `${calcItems()} items`;
+      elSubtotal.textContent = rupiah(subtotal);
+      elDeliveryFee.textContent = rupiah(fee);
+      elTotal.textContent = rupiah(total);
+    }
+
+    function buildOrderText(){
+      const name = document.getElementById("name").value.trim();
+      const phone = document.getElementById("phone").value.trim();
+      const deliveryMethod = document.getElementById("deliveryMethod").value;
+      const preferredDay = document.getElementById("preferredDay").value;
+      const address = document.getElementById("address").value.trim();
+      const payment = document.getElementById("payment").value;
+      const notes = document.getElementById("notes").value.trim();
+
+      const lines = [];
+      lines.push("Hi Maison Sel! I’d like to place a PO order:");
+      lines.push("");
+
+      for(const p of PRODUCTS){
+        const q = getQty(p.id);
+        if(q > 0) lines.push(`- ${p.name} — Qty: ${q}`);
+      }
+
+      lines.push("");
+      lines.push(`Name: ${name || "-"}`);
+      lines.push(`WA: ${phone || "-"}`);
+      lines.push(`Delivery/Pickup: ${deliveryMethod}`);
+      lines.push(`Preferred day: ${preferredDay}`);
+      lines.push(`Address: ${address || "-"}`);
+      lines.push(`Payment method: ${payment}`);
+      if(notes) lines.push(`Notes: ${notes}`);
+
+      lines.push("");
+      lines.push("I understand: PO Mon–Fri (last order Fri), delivery Sat–Sun, payment within 1 hour to confirm, and no refund/cancellation after payment.");
+
+      return lines.join("\n");
+    }
+
+    document.getElementById("placeOrder").onclick = () => {
+      if(calcItems() === 0){
+        alert("Please add at least 1 item to your cart.");
+        return;
+      }
+      const text = buildOrderText();
+      const url = `https://wa.me/${BRAND_WA_NUMBER}?text=${encodeURIComponent(text)}`;
+      window.open(url, "_blank");
+    };
+
+    document.getElementById("copyText").onclick = async () => {
+      if(calcItems() === 0){
+        alert("Please add at least 1 item to your cart.");
+        return;
+      }
+      const text = buildOrderText();
+      try{
+        await navigator.clipboard.writeText(text);
+        alert("Order text copied!");
+      }catch(e){
+        prompt("Copy this order text:", text);
+      }
+    };
+
+    renderProducts();
+    renderCart();
+  </script>
+</body>
+</html>
